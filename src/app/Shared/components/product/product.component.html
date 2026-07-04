@@ -1,0 +1,36 @@
+<div class="row">
+    <div class="col-md-8 mb-4 offset-md-2 mt-4">
+        <div class="card h-100 shadow">
+            <img [src]="productobj.pimage" class="card-img-top" [alt]="productobj.pname"
+                style="height: 250px; object-fit: cover;">
+            <div class="card-body">
+                <h5 class="card-title">{{productobj.pname}}</h5>
+                <p class="card-text text-muted">
+                    {{productobj.pdescription}}
+                </p>
+                <h4 class="text-success">
+                    ₹{{productobj.pprice}}
+                </h4>
+                <p>
+                    <strong>Product ID:</strong>
+                    {{productobj.pid}}
+                </p>
+                <span class="badge p-2" [ngClass]="{
+                    'bg-warning' : productobj.pstatus === 'In-Progress',
+                    'bg-success' : productobj.pstatus === 'Dispatched',
+                    'bg-primary' : productobj.pstatus === 'Delivered'
+
+                }">{{productobj.pstatus}}</span>
+            </div>
+            <div class="card-footer text-center">
+                <div class="d-grid gap-3">
+                    <button [routerLink]="['/products', productId,'edit']"
+                        class="btn btn btn-outline-warning mr-3" 
+                        (click)="redirecttoedit()">Edit</button>
+                    <button class="btn btn-outline-danger mr-3" (click)="onRemove()">Remove</button>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
