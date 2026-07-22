@@ -46,9 +46,13 @@ export class UserFormComponent implements OnInit {
     this.formcontrols['isAddSame'].valueChanges
       .subscribe(val => {
         if (val) {
+           console.log(val)
           let currentAdd = this.formcontrols['address'].get('current')?.value
           this.formcontrols['address'].get('permanent')?.patchValue(currentAdd)
           this.formcontrols['address'].get('permanent')?.disable()
+        } else if (this.isinEditMode && !val) {
+          this.formcontrols['address'].get('permanent')?.patchValue(this.edituser.address.permanent)
+          this.formcontrols['address'].get('permanent')?.enable()
         }
         else {
           this.formcontrols['address'].get('permanent')?.reset()
@@ -122,14 +126,17 @@ export class UserFormComponent implements OnInit {
       this.userservice.fetchuserById(this.userId).subscribe({
         next: res => {
           this.edituser = res
-          this.isinEditMode= true
+          this.isinEditMode = true
           this.userForm.patchValue(this.edituser)
-          if(res.userRole === 'Candidate'){
+          if (res.userRole === 'Candidate') {
             this.userForm.disable()
           }
           this.skillsArr.clear()
           this.edituser.skills.forEach(ele => {
-            let control = new FormControl(ele)
+            let control = new FormControl({
+              value : ele,
+              disabled : res.userRole === 'Candidate'
+            })
             this.skillsArr.push(control)
           })
         }
@@ -138,8 +145,8 @@ export class UserFormComponent implements OnInit {
     }
   }
 
-  onupdate(){
-     if (this.userForm.invalid) {
+  onupdate() {
+    if (this.userForm.invalid) {
       this.userForm.markAllAsTouched()
     } else {
       let Updatedobject = { ...this.userForm.getRawValue(), userId: this.userId }
@@ -154,8 +161,15 @@ export class UserFormComponent implements OnInit {
           }
         })
     }
-
-
-  } 
+  }
+  onRemoveskils(i: number) {
+    this.skillsArr.removeAt(i)
+  }
+  canDeactivate(): boolean {
+    if (this.userForm.dirty && this.isinEditMode) {
+      return confirm('Are You Sure You Wnat TO Discard Changes !!')
+    }
+    return true
+  }
 
 }

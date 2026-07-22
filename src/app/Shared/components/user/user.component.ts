@@ -33,6 +33,7 @@ export class UserComponent implements OnInit {
           .subscribe({
             next: data => {
               this.userDetails = data
+              console.log(data)
             },
             error: err => {
               console.log(err);

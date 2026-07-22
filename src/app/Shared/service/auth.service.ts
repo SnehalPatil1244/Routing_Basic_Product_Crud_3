@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { environment } from 'src/environments/environment';
 import { ILogin, ISingIn } from '../model/auth';
-import { Observable } from 'rxjs';
+import { Observable, Subject } from 'rxjs';
 import { HttpClient } from '@angular/common/http';
 
 @Injectable({
@@ -9,6 +9,7 @@ import { HttpClient } from '@angular/common/http';
 })
 export class AuthService {
   Auth_Base_Url: string = environment.authBaseUrl
+  isLoging$ : Subject<string> = new Subject<string>();
 
   constructor(
     private _http : HttpClient
@@ -31,11 +32,11 @@ export class AuthService {
   saveUserRole(userRole: string) {
     localStorage.setItem('userRole', userRole)
   }
-  getToken() {
-    localStorage.getItem('token')
+  getToken() : string | null {
+     return localStorage.getItem('token')
   }
-  getuserRole() {
-    localStorage.getItem('userRole')
+  getuserRole()  : string | null{
+     return localStorage.getItem('userRole')
   }
 
   LogOut() {

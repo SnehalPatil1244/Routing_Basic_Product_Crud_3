@@ -4,6 +4,7 @@ import { IProduct } from '../../model/product';
 import { ProductService } from '../../service/product.service';
 import { SnackbarService } from '../../service/snackbar.service';
 import { ActivatedRoute, Router } from '@angular/router';
+import { retry } from 'rxjs';
 
 @Component({
   selector: 'app-product-form',
@@ -102,8 +103,8 @@ export class ProductFormComponent implements OnInit {
           this.ProductForm.reset()
           this.isinEditMode = false
           this.snackbar.opensnackbar(res.msg)
-          this.router.navigate(['products', updateproduct.pid],{
-            queryParams : {cr :updateproduct.canReturn}
+          this.router.navigate(['products', updateproduct.pid], {
+            queryParams: { cr: updateproduct.canReturn }
           })
         },
         error: err => {
@@ -114,5 +115,12 @@ export class ProductFormComponent implements OnInit {
     }
 
   }
+  canDeactivate(): boolean {
+    if (this.ProductForm.dirty && this.isinEditMode) {
+      return confirm('Are You Sure You Want To Discard The changes !!')
+    }
+    return true
+  }
+
 
 }

@@ -11,6 +11,7 @@ import { AuthService } from '../../service/auth.service';
   styleUrls: ['./nav-bar.component.scss']
 })
 export class NavBarComponent implements OnInit {
+  userRole !: string
 
   constructor(private productservice: ProductService,
     private userservice: UsersService,
@@ -20,6 +21,12 @@ export class NavBarComponent implements OnInit {
   ) { }
 
   ngOnInit(): void {
+    this.userRole = this.authservice.getuserRole()!
+    this.authservice.isLoging$.subscribe({
+      next : res => {
+        this.userRole = res
+      }
+    })
   }
 
   ongoproducts() {

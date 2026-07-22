@@ -20,24 +20,29 @@ export class ProductComponent implements OnInit {
     private Routes: ActivatedRoute,
     private matdialog: MatDialog,
     private snackbar: SnackbarService
-  ) { }
+  ) {
+    this.Routes.data.subscribe(res => {
+      this.productobj = res['products']
+      this.productId = res['products'].pid
+    })
+  }
 
   ngOnInit(): void {
-    this.getproducts()
+    // this.getproducts()
 
   }
   getproducts() {
-    this.Routes.params.subscribe(param => {
-      this.productId = param['productId']
-      if (this.productId) {
-        this.productservice.fetchproductById(this.productId)
-          .subscribe({
-            next: res => {
-              this.productobj = res
-            }
-          })
-      }
-    })
+    //   this.Routes.params.subscribe(param => {
+    //     this.productId = param['productId']
+    //     if (this.productId) {
+    //       this.productservice.fetchproductById(this.productId)
+    //         .subscribe({
+    //           next: res => {
+    //             this.productobj = res
+    //           }
+    //         })
+    //     }
+    //   })
   }
 
   redirecttoedit() {
@@ -61,8 +66,8 @@ export class ProductComponent implements OnInit {
             this.snackbar.opensnackbar(res.msg)
             this.productservice.fetchproducts().subscribe({
               next: res => {
-                this.router.navigate(['/products', res[0].pid],{
-                queryParams : {cr : res[0].canReturn}
+                this.router.navigate(['/products', res[0].pid], {
+                  queryParams: { cr: res[0].canReturn }
                 })
               }
             })
