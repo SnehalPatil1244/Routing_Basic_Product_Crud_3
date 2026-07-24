@@ -42,13 +42,14 @@
                             <input [id]="'skills -' + i" [formControlName]="i" type="text" class="form-control">
                         </div>
                         <div class="col-md-2">
-                            <button  [disabled]="edituser.userRole === 'Candidate'"  (click)="onRemoveskils(i)" class="btn btn-outline-danger">Remove</button>
+                            <button [disabled]="edituser?.userRole === 'Candidate'" (click)="onRemoveskils(i)"
+                                class="btn btn-outline-danger">Remove</button>
                         </div>
                     </div>
 
                     <div class="row">
                         <div class="col-md-12">
-                            <button [disabled]="formcontrols['skills'].invalid" (click)="addskillscontrol()" [disabled]="edituser.userRole === 'Candidate'"
+                            <button [disabled]="skillsArr.invalid || edituser?.userRole === 'Candidate'" (click)="addskillscontrol()"
                                 type="button" mat-raised-button color="primary" class="mb-4">Add Skills</button>
                         </div>
                     </div>
@@ -116,8 +117,10 @@
                         </label>
                     </div>
                 </div>
-                <button *ngIf="!isinEditMode" type="submit" mat-raised-button color="primary">Add User</button>
-                <button *ngIf="isinEditMode" type="button" mat-raised-button color="primary" (click)="onupdate()" >Update User</button>
+                <button *ngIf="!isinEditMode" type="submit" mat-raised-button color="primary" class="w-100">Add
+                    User</button>
+                <button *ngIf="isinEditMode" [disabled]="edituser?.userRole === 'Candidate'" type="button"
+                    mat-raised-button color="primary" (click)="onupdate()">Update User</button>
 
             </form>
 
