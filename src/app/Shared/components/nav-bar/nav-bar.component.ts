@@ -16,7 +16,7 @@ export class NavBarComponent implements OnInit {
   constructor(private productservice: ProductService,
     private userservice: UsersService,
     private fairsservice: FairsService,
-    private router: Router,
+    public router: Router,
     private authservice : AuthService
   ) { }
 

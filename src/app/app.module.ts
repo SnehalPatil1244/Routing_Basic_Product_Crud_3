@@ -18,14 +18,17 @@ import { GetConfiramtionComponent } from './Shared/components/get-confiramtion/g
 import { UserDashboardComponent } from './Shared/components/user-dashboard/user-dashboard.component';
 import { UserFormComponent } from './Shared/components/user-form/user-form.component';
 import { MatButtonModule } from '@angular/material/button';
-import {MatCardModule} from '@angular/material/card';
-import {MatChipsModule} from '@angular/material/chips';
+import { MatCardModule } from '@angular/material/card';
+import { MatChipsModule } from '@angular/material/chips';
 import { FairsCardComponent } from './Shared/components/fairs-card/fairs-card.component';
 import { FairsDetailsComponent } from './Shared/components/fairs-details/fairs-details.component';
 import { FairsDashBoardComponent } from './Shared/components/fairs-dash-board/fairs-dash-board.component';
 import { AuthComponent } from './Shared/components/auth/auth.component';
 import { HomepageComponent } from './Shared/components/homepage/homepage.component';
-import { HttpClientModule } from '@angular/common/http';
+import { HTTP_INTERCEPTORS, HttpClientModule } from '@angular/common/http';
+import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
+import { AuthInterceptor } from './Shared/service/Auth-Interceptor.service';
+
 
 
 
@@ -59,9 +62,14 @@ import { HttpClientModule } from '@angular/common/http';
     MatButtonModule,
     MatCardModule,
     MatChipsModule,
-    HttpClientModule
+    HttpClientModule,
+    MatProgressSpinnerModule
   ],
-  providers: [],
+  providers: [{
+    provide: HTTP_INTERCEPTORS,
+    useClass: AuthInterceptor,
+    multi: true
+  }],
   bootstrap: [AppComponent]
 })
 export class AppModule { }
